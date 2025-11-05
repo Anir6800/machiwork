@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MachiMagicAI - Professional Embroidery Design Tool by UnifiedSolutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #1a1a2e 100%);
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(circle at 25px 25px, rgba(102, 126, 234, 0.15) 2px, transparent 0);
+            background-size: 50px 50px;
+        }
+        
+        .floating-animation {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+
+        .counter {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass-nav shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center">
+                        <img src="logo-MMA.png" alt="MachiMagicAI Logo" class="w-8 h-8 object-contain">
+                    </div>
+                    <span class="text-xl font-bold text-white">MachiMagicAI</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Home</a>
+                    <a href="#features" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Features</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-blue-400 font-medium">About</a>
+                    <a href="#gallery" class="nav-link text-gray-300 hover:text-blue-400 font-medium">Gallery</a>
+                    <a href="#faq" class="nav-link text-gray-300 hover:text-blue-400 font-medium">FAQ</a>
+                    <a href="tool.html" class="btn-primary text-white px-6 py-2 rounded-lg font-medium inline-flex items-center space-x-2">
+                        <span>Try Tool</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-blue-400">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden glass-nav border-t border-white/10">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block text-gray-300 hover:text-blue-400 font-medium">Home</a>
+                <a href="#features" class="block text-gray-300 hover:text-blue-400 font-medium">Features</a>
+                <a href="#about" class="block text-gray-300 hover:text-blue-400 font-medium">About</a>
+                <a href="#gallery" class="block text-gray-300 hover:text-blue-400 font-medium">Gallery</a>
+                <a href="#faq" class="block text-gray-300 hover:text-blue-400 font-medium">FAQ</a>
+                <a href="tool.html" class="btn-primary text-white px-6 py-2 rounded-lg font-medium inline-flex items-center space-x-2">
+                    <span>Try Tool</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg hero-pattern min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white" data-aos="fade-right">
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Design Beautiful
+                        <span class="block bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                            Machi Toran
+                        </span>
+                        with AI
+                    </h1>
+                    <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                        Professional embroidery design tool with AI-powered color suggestions,
+                        precise bead counting, and intelligent auto-sizing. Transform your ideas
+                        into stunning traditional designs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="tool.html" class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center space-x-2 pulse-animation">
+                            <i class="fas fa-play"></i>
+                            <span>Start Designing</span>
+                        </a>
+                        <a href="#features" class="glass-card text-white px-8 py-4 rounded-lg font-semibold text-lg inline-flex items-center justify-center space-x-2 hover:bg-white/15 transition-all">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Learn More</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left">
+                    <div class="floating-animation">
+                        <div class="glass-card rounded-2xl p-8 border border-white/20">
+                            <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&h=400&fit=crop"
+                                 alt="Machi Toran Design"
+                                 class="w-full h-64 object-cover rounded-xl mb-6">
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <div class="counter text-2xl">7</div>
+                                    <div class="text-sm text-gray-300">Colors</div>
+                                </div>
+                                <div>
+                                    <div class="counter text-2xl">AI</div>
+                                    <div class="text-sm text-gray-300">Powered</div>
+                                </div>
+                                <div>
+                                    <div class="counter text-2xl">PDF</div>
+                                    <div class="text-sm text-gray-300">Export</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#features" class="text-white/80 hover:text-white">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="glass-card p-8 rounded-2xl border border-white/20" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl font-bold text-blue-400 mb-2">10,000+</div>
+                    <div class="text-gray-300 text-lg">Designs Created</div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border border-white/20" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl font-bold text-green-400 mb-2">5,000+</div>
+                    <div class="text-gray-300 text-lg">Happy Users</div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border border-white/20" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl font-bold text-purple-400 mb-2">98%</div>
+                    <div class="text-gray-300 text-lg">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-4">Powerful Features for Professional Design</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Everything you need to create stunning Machi Toran designs with precision and ease
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">7-Color Primary Scheme</h3>
+                    <p class="text-gray-300 mb-4">Professional color palette with Deep Red, Royal Blue, Emerald Green, Golden Orange, Pure White, Bright Yellow, and Purple.</p>
+                    <div class="flex space-x-2">
+                        <div class="w-4 h-4 rounded-full" style="background-color: #B91C1C;"></div>
+                        <div class="w-4 h-4 rounded-full" style="background-color: #1D4ED8;"></div>
+                        <div class="w-4 h-4 rounded-full" style="background-color: #059669;"></div>
+                        <div class="w-4 h-4 rounded-full" style="background-color: #EA580C;"></div>
+                        <div class="w-4 h-4 rounded-full bg-white border" style="background-color: #FFFFFF;"></div>
+                        <div class="w-4 h-4 rounded-full" style="background-color: #EAB308;"></div>
+                        <div class="w-4 h-4 rounded-full" style="background-color: #7C3AED;"></div>
+                    </div>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-calculator text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Precise Bead Counting</h3>
+                    <p class="text-gray-300 mb-4">Real-time bead count calculation with detailed breakdown by color. Know exactly how many beads you need for each color.</p>
+                    <div class="text-2xl font-bold text-blue-400">Live Updates</div>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-magic text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">AI-Powered Auto-Sizing</h3>
+                    <p class="text-gray-300 mb-4">Intelligent grid sizing based on image dimensions. Auto-width, auto-height, and perfect fit options for optimal detail level.</p>
+                    <div class="text-green-400 font-semibold">Smart Algorithms</div>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-file-pdf text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Professional PDF Export</h3>
+                    <p class="text-gray-300 mb-4">Comprehensive PDFs with reference images, bead counts, color breakdowns, and AI accuracy disclaimers for professional documentation.</p>
+                    <div class="text-orange-400 font-semibold">Multi-Page Reports</div>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Gemini AI Integration</h3>
+                    <p class="text-gray-300 mb-4">Advanced AI color suggestion system that analyzes your images and suggests the perfect color palette for traditional designs.</p>
+                    <div class="text-indigo-400 font-semibold">Smart Suggestions</div>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-gradient-to-r from-teal-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Touch & Mouse Support</h3>
+                    <p class="text-gray-300 mb-4">Full support for both touch devices and traditional mouse interaction. Design seamlessly on any device.</p>
+                    <div class="text-teal-400 font-semibold">Cross-Platform</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl font-bold text-white mb-6">About MachiMagicAI</h2>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        MachiMagicAI is a professional embroidery design tool specifically crafted for creating
+                        traditional Indian decorative door hangings (torans). Our platform combines modern AI technology
+                        with traditional design principles to help artisans and designers create stunning, accurate designs.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        Whether you're a professional designer or a hobbyist, our tool provides the precision,
+                        functionality, and professional documentation you need to bring your creative vision to life.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass-card text-center p-4 rounded-xl border border-white/20">
+                            <i class="fas fa-award text-blue-400 text-2xl mb-2"></i>
+                            <div class="font-semibold text-white">Professional Grade</div>
+                            <div class="text-sm text-gray-300">Industry-standard tools</div>
+                        </div>
+                        <div class="glass-card text-center p-4 rounded-xl border border-white/20">
+                            <i class="fas fa-heart text-green-400 text-2xl mb-2"></i>
+                            <div class="font-semibold text-white">User Friendly</div>
+                            <div class="text-sm text-gray-300">Intuitive interface</div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=600&h=400&fit=crop"
+                         alt="Traditional embroidery work"
+                         class="w-full h-96 object-cover rounded-2xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-4">Design Gallery</h2>
+                <p class="text-xl text-gray-300">See stunning designs created with our tool</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/20" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1612198188487-711f0a99ed63?w=400&h=300&fit=crop"
+                         alt="Design 1"
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-white mb-2">Traditional Floral Toran</h3>
+                        <p class="text-gray-300 text-sm">Colorful floral pattern with 7 primary colors</p>
+                        <div class="flex space-x-1 mt-3">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/20" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop"
+                         alt="Design 2"
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-white mb-2">Royal Pattern Design</h3>
+                        <p class="text-gray-300 text-sm">Elegant royal pattern with purple accents</p>
+                        <div class="flex space-x-1 mt-3">
+                            <div class="w-3 h-3 rounded-full bg-purple-600"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-white border"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/20" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1604882357868-c4be3c4a8e8e?w=400&h=300&fit=crop"
+                         alt="Design 3"
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-white mb-2">Festive Celebration Toran</h3>
+                        <p class="text-gray-300 text-sm">Bright and colorful celebration design</p>
+                        <div class="flex space-x-1 mt-3">
+                            <div class="w-3 h-3 rounded-full bg-orange-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-300">Everything you need to know about our tool</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-card rounded-2xl p-6 border border-white/20" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-lg font-semibold text-white mb-3">What is Machi Toran and why do I need special design tools?</h3>
+                    <p class="text-gray-300">Machi Toran is a traditional Indian decorative door hanging. Our specialized tool provides precise bead counting, traditional color schemes, and professional documentation specifically for embroidery work.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 border border-white/20" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-lg font-semibold text-white mb-3">How accurate is the AI color suggestion feature?</h3>
+                    <p class="text-gray-300">Our Gemini AI integration provides intelligent color suggestions, but we include disclaimers in all PDFs noting that AI can make mistakes. We recommend manual verification of colors and bead counts.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 border border-white/20" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-lg font-semibold text-white mb-3">Can I export my designs for professional use?</h3>
+                    <p class="text-gray-300">Yes! Our enhanced PDF export includes reference images, detailed bead counts, color breakdowns, and professional disclaimers suitable for commercial embroidery work.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 border border-white/20" data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="text-lg font-semibold text-white mb-3">Is the tool suitable for beginners?</h3>
+                    <p class="text-gray-300">Absolutely! The tool features an intuitive interface, helpful tips, and automated features like auto-sizing that make it accessible for beginners while providing professional features for experts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card p-8 rounded-2xl border border-white/20">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center">
+                                <img src="logo-MMA.png" alt="MachiMagicAI Logo" class="w-6 h-6 object-contain">
+                            </div>
+                            <span class="text-lg font-bold text-white">MachiMagicAI</span>
+                        </div>
+                        <p class="text-gray-300">Professional embroidery design tool powered by AI for traditional Indian torans.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li><a href="#home" class="hover:text-blue-400 transition-colors">Home</a></li>
+                            <li><a href="#features" class="hover:text-blue-400 transition-colors">Features</a></li>
+                            <li><a href="#about" class="hover:text-blue-400 transition-colors">About</a></li>
+                            <li><a href="tool.html" class="hover:text-blue-400 transition-colors">Design Tool</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-white mb-4">Features</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>7-Color Scheme</li>
+                            <li>Smart Bead Counting</li>
+                            <li>AI Integration</li>
+                            <li>Professional PDF Export</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-white mb-4">Contact</h4>
+                        <div class="space-y-2 text-gray-300">
+                            <p><i class="fas fa-envelope mr-2 text-blue-400"></i> support@machitoran.com</p>
+                            <p><i class="fas fa-clock mr-2 text-green-400"></i> 24/7 Available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Developer Credits -->
+                <div class="border-t border-white/20 mt-8 pt-6">
+                    <div class="text-center text-gray-300 space-y-2">
+                        <p class="text-sm">
+                            <i class="fas fa-code mr-2 text-blue-400"></i>
+                            <strong>Made by UnifiedSolutions</strong>
+                        </p>
+                        <p class="text-sm">
+                            <i class="fas fa-user mr-2 text-green-400"></i>
+                            <strong>Created by Aniruddh Rathod</strong>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-white/20 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2025 MachiMagicAI by UnifiedSolutions. All rights reserved. | AI tools may contain inaccuracies - verify all designs before production.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Active nav link
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MachiMagicAI - Professional Design Tool by UnifiedSolutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        #grid-container {
+            display: grid;
+            border: 2px solid #e5e7eb;
+            touch-action: none;
+            background-color: #ffffff;
+        }
+        
+        .grid-cell {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            transition: all 0.1s ease;
+        }
+        
+        .grid-cell:hover {
+            border-color: #3b82f6;
+        }
+        
+        #image-canvas {
+            cursor: crosshair;
+        }
+        
+        .palette-swatch {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            border: 2px solid #d1d5db;
+            transition: all 0.2s ease;
+        }
+        
+        .palette-swatch:hover {
+            transform: scale(1.1);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center">
+                        <img src="logo-MMA.png" alt="MachiMagicAI Logo" class="w-8 h-8 object-contain">
+                    </div>
+                    <span class="text-xl font-bold text-gray-800">MachiMagicAI</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-blue-600 font-medium">
+                        <i class="fas fa-home mr-1"></i>Home
+                    </a>
+                    <a href="index.html#features" class="nav-link text-gray-600 hover:text-blue-600 font-medium">Features</a>
+                    <a href="index.html#about" class="nav-link text-gray-600 hover:text-blue-600 font-medium">About</a>
+                    <a href="index.html#gallery" class="nav-link text-gray-600 hover:text-blue-600 font-medium">Gallery</a>
+                    <a href="index.html#faq" class="nav-link text-gray-600 hover:text-blue-600 font-medium">FAQ</a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-600 hover:text-blue-600 font-medium">
+                    <i class="fas fa-home mr-1"></i>Home
+                </a>
+                <a href="index.html#features" class="block text-gray-600 hover:text-blue-600 font-medium">Features</a>
+                <a href="index.html#about" class="block text-gray-600 hover:text-blue-600 font-medium">About</a>
+                <a href="index.html#gallery" class="block text-gray-600 hover:text-blue-600 font-medium">Gallery</a>
+                <a href="index.html#faq" class="block text-gray-600 hover:text-blue-600 font-medium">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="gradient-bg pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                Professional Design Tool
+            </h1>
+            <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                Create stunning Machi Toran designs with AI-powered features, precise bead counting, and professional documentation
+            </p>
+            <div class="flex justify-center space-x-4 mt-8">
+                <div class="glass-effect px-4 py-2 rounded-lg">
+                    <span class="text-sm text-gray-700">
+                        <i class="fas fa-palette mr-1"></i>7 Colors
+                    </span>
+                </div>
+                <div class="glass-effect px-4 py-2 rounded-lg">
+                    <span class="text-sm text-gray-700">
+                        <i class="fas fa-robot mr-1"></i>AI Powered
+                    </span>
+                </div>
+                <div class="glass-effect px-4 py-2 rounded-lg">
+                    <span class="text-sm text-gray-700">
+                        <i class="fas fa-file-pdf mr-1"></i>PDF Export
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Upload & Color Selection Panel -->
+            <div class="feature-card bg-white p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center">
+                    <i class="fas fa-upload text-blue-600 mr-3"></i>
+                    1. Upload & Pick Color
+                </h2>
+                
+                <label for="image-uploader" class="block w-full text-sm text-gray-600 file:mr-4 file:py-3 file:px-6 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 mb-6 cursor-pointer border-2 border-dashed border-gray-300 hover:border-blue-400 transition-colors">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i>
+                    Upload your design image...
+                    <input type="file" id="image-uploader" accept="image/*" class="hidden">
+                </label>
+
+                <!-- Color Selection Area -->
+                <div class="p-6 bg-gray-50 rounded-xl mb-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="font-medium text-gray-700">Selected Color:</span>
+                        <div id="color-preview" class="w-12 h-12 rounded-full border-2 border-gray-300 shadow-inner" style="background-color: #ffffff;"></div>
+                        <span id="color-value" class="font-mono text-gray-800 font-semibold">#ffffff</span>
+                    </div>
+                    
+                    <!-- AI Features -->
+                    <div class="space-y-4">
+                        <button id="suggest-palette-btn" class="w-full flex items-center justify-center gap-2 py-3 px-6 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold rounded-lg shadow-md hover:from-purple-600 hover:to-indigo-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <span id="palette-btn-text">✨ Suggest Palette</span>
+                            <div id="palette-loader" class="loader" style="display: none;"></div>
+                        </button>
+                        
+                        <button id="autofill-btn" class="w-full flex items-center justify-center gap-2 py-3 px-6 bg-gradient-to-r from-teal-500 to-cyan-600 text-white font-semibold rounded-lg shadow-md hover:from-teal-600 hover:to-cyan-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <span id="autofill-btn-text">🎨 Auto-Fill from Image</span>
+                            <div id="autofill-loader" class="loader" style="display: none;"></div>
+                        </button>
+
+                        <div id="palette-container" class="flex flex-wrap gap-3 justify-center pt-4">
+                            <!-- Suggested colors will appear here -->
+                        </div>
+                        
+                        <!-- Primary Color Scheme Section -->
+                        <div class="mt-6 pt-4 border-t">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-3 text-center">
+                                <i class="fas fa-palette mr-1"></i>Primary Color Scheme
+                            </h3>
+                            <div id="primary-palette-container" class="flex flex-wrap gap-2 justify-center">
+                                <!-- Primary colors will be displayed here -->
+                            </div>
+                            <p class="text-xs text-gray-500 text-center mt-2">7 Essential Machi Toran Colors</p>
+                        </div>
+
+                        <!-- Bead Count Display -->
+                        <div class="mt-6 pt-4 border-t">
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div class="stats-card p-4 rounded-xl text-center">
+                                    <h4 class="text-sm font-semibold text-blue-800 mb-1">
+                                        <i class="fas fa-calculator mr-1"></i>Total Beads
+                                    </h4>
+                                    <p id="total-beads-count" class="text-2xl font-bold text-blue-900">0</p>
+                                </div>
+                                <div class="stats-card p-4 rounded-xl text-center">
+                                    <h4 class="text-sm font-semibold text-green-800 mb-1">
+                                        <i class="fas fa-palette mr-1"></i>Colors Used
+                                    </h4>
+                                    <p id="colors-used-count" class="text-2xl font-bold text-green-900">0</p>
+                                </div>
+                            </div>
+                            <div id="color-breakdown" class="space-y-2">
+                                <!-- Color breakdown will be displayed here -->
+                            </div>
+                        </div>
+                        
+                        <p id="palette-message" class="text-sm text-center text-gray-500 mt-4"></p>
+                    </div>
+                </div>
+
+                <div class="w-full h-64 bg-gray-200 rounded-xl border-2 border-gray-300 relative overflow-hidden">
+                    <canvas id="image-canvas" class="w-full h-full rounded-xl"></canvas>
+                    <p id="canvas-placeholder" class="text-gray-500 text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
+                        <i class="fas fa-image text-3xl mb-2 block"></i>
+                        Upload an image to start designing
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid Design Panel -->
+            <div class="feature-card bg-white p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center">
+                    <i class="fas fa-th text-green-600 mr-3"></i>
+                    2. Fill Your Grid
+                </h2>
+                
+                <div class="bg-gray-50 p-6 rounded-xl mb-6">
+                    <div class="flex flex-wrap gap-4 items-center mb-6">
+                        <div>
+                            <label for="grid-width" class="text-sm font-medium text-gray-600 block mb-1">Width:</label>
+                            <input type="number" id="grid-width" value="30" min="5" max="100" class="w-24 rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2">
+                        </div>
+                        <div>
+                            <label for="grid-height" class="text-sm font-medium text-gray-600 block mb-1">Height:</label>
+                            <input type="number" id="grid-height" value="30" min="5" max="100" class="w-24 rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 px-3 py-2">
+                        </div>
+                        
+                        <!-- Auto-Size Buttons -->
+                        <div class="flex flex-col gap-2">
+                            <button id="auto-width-btn" class="py-1 px-3 bg-purple-600 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-colors disabled:opacity-50" disabled>
+                                Auto-Width
+                            </button>
+                            <button id="auto-height-btn" class="py-1 px-3 bg-purple-600 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-colors disabled:opacity-50" disabled>
+                                Auto-Height
+                            </button>
+                            <button id="auto-both-btn" class="py-1 px-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-sm font-semibold rounded-lg shadow-md hover:from-purple-700 hover:to-indigo-700 transition-all disabled:opacity-50" disabled>
+                                Perfect Fit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <button id="create-grid-btn" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold inline-flex items-center space-x-2">
+                            <i class="fas fa-th"></i>
+                            <span>Create Grid</span>
+                        </button>
+                        <button id="clear-grid-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors inline-flex items-center space-x-2">
+                            <i class="fas fa-eraser"></i>
+                            <span>Clear</span>
+                        </button>
+                        <button id="export-pdf-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors inline-flex items-center space-x-2">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Export PDF</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="grid-container-wrapper" class="overflow-auto rounded-xl border-2 border-gray-200" style="max-height: 65vh;">
+                     <div id="grid-container"></div>
+                </div>
+                
+                <!-- Quick Tips -->
+                <div class="mt-6 p-4 bg-blue-50 rounded-xl">
+                    <h3 class="text-sm font-semibold text-blue-800 mb-3 flex items-center">
+                        <i class="fas fa-lightbulb mr-2"></i>Quick Tips
+                    </h3>
+                    <ul class="text-sm text-blue-700 space-y-1">
+                        <li>• Click on the image to pick colors</li>
+                        <li>• Use "Auto-Fill" to map image colors to grid</li>
+                        <li>• Click colors to select and paint on grid</li>
+                        <li>• Auto-size buttons adapt grid to image dimensions</li>
+                        <li>• Bead count updates automatically as you design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg flex items-center justify-center">
+                    <img src="logo-MMA.png" alt="MachiMagicAI Logo" class="w-6 h-6 object-contain">
+                </div>
+                <span class="text-lg font-bold">MachiMagicAI</span>
+            </div>
+            <p class="text-gray-400 mb-4">Professional embroidery design tool powered by AI</p>
+            
+            <!-- Developer Credits -->
+            <div class="border-t border-gray-700 pt-4 mb-4">
+                <div class="text-center text-gray-400 space-y-1">
+                    <p class="text-sm">
+                        <i class="fas fa-code mr-2 text-blue-400"></i>
+                        <strong>Made by UnifiedSolutions</strong>
+                    </p>
+                    <p class="text-sm">
+                        <i class="fas fa-user mr-2 text-green-400"></i>
+                        <strong>Created by Aniruddh Rathod</strong>
+                    </p>
+                </div>
+            </div>
+            
+            <p class="text-gray-500 text-sm">
+                <i class="fas fa-exclamation-triangle mr-1 text-yellow-500"></i>
+                AI tools may contain inaccuracies - verify all designs before production
+            </p>
+            <p class="text-gray-600 text-xs mt-2">
+                &copy; 2025 MachiMagicAI by UnifiedSolutions. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Make sure jspdf is available
+        const { jsPDF } = window.jspdf;
+
+        const imageUploader = document.getElementById('image-uploader');
+        const imageCanvas = document.getElementById('image-canvas');
+        const canvasCtx = imageCanvas.getContext('2d', { willReadFrequently: true });
+        const canvasPlaceholder = document.getElementById('canvas-placeholder');
+        const colorPreview = document.getElementById('color-preview');
+        const colorValue = document.getElementById('color-value');
+        const gridContainer = document.getElementById('grid-container');
+        const gridWidthInput = document.getElementById('grid-width');
+        const gridHeightInput = document.getElementById('grid-height');
+        const createGridBtn = document.getElementById('create-grid-btn');
+        const clearGridBtn = document.getElementById('clear-grid-btn');
+        const exportPdfBtn = document.getElementById('export-pdf-btn');
+        
+        // Auto-size elements
+        const autoWidthBtn = document.getElementById('auto-width-btn');
+        const autoHeightBtn = document.getElementById('auto-height-btn');
+        const autoBothBtn = document.getElementById('auto-both-btn');
+
+        // Gemini AI Elements
+        const suggestPaletteBtn = document.getElementById('suggest-palette-btn');
+        const paletteBtnText = document.getElementById('palette-btn-text');
+        const paletteLoader = document.getElementById('palette-loader');
+        const paletteContainer = document.getElementById('palette-container');
+        const paletteMessage = document.getElementById('palette-message');
+
+        // Auto-fill Elements
+        const autoFillBtn = document.getElementById('autofill-btn');
+        const autoFillBtnText = document.getElementById('autofill-btn-text');
+        const autoFillLoader = document.getElementById('autofill-loader');
+
+        // Bead Count Elements
+        const totalBeadsCount = document.getElementById('total-beads-count');
+        const colorsUsedCount = document.getElementById('colors-used-count');
+        const colorBreakdown = document.getElementById('color-breakdown');
+        const primaryPaletteContainer = document.getElementById('primary-palette-container');
+
+        // Primary Color Scheme for Machi Toran (7 distinct colors)
+        const primaryColors = [
+            { name: 'Deep Red', hex: '#B91C1C' },
+            { name: 'Royal Blue', hex: '#1D4ED8' },
+            { name: 'Emerald Green', hex: '#059669' },
+            { name: 'Golden Orange', hex: '#EA580C' },
+            { name: 'Pure White', hex: '#FFFFFF' },
+            { name: 'Bright Yellow', hex: '#EAB308' },
+            { name: 'Purple', hex: '#7C3AED' }
+        ];
+
+        let selectedColor = '#ffffff';
+        let isMouseDown = false;
+        let isTouching = false;
+
+        let currentImageBase64 = null;
+        let currentMimeType = null;
+
+        // Gemini API Configuration
+        const apiKey = "AIzaSyCP2EIWhCcwuYkhb4SaDDCNN-_aPX68l0A"; // Per instructions, leave empty.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        function rgbToHex(r, g, b) {
+            if (r === undefined || g === undefined || b === undefined) {
+                return '#FFFFFF'; // Default to white if color data is invalid
+            }
+            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+        }
+
+        // --- New Helper Functions for Color Math ---
+        function hexToRgb(hex) {
+            if (!hex) return null;
+            // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
+            var shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+            hex = hex.replace(shorthandRegex, function(m, r, g, b) {
+                return r + r + g + g + b + b;
+            });
+
+            var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        function colorDistance(rgb1, rgb2) {
+            if (!rgb1 || !rgb2) return Infinity;
+            return Math.sqrt(
+                Math.pow(rgb1.r - rgb2.r, 2) +
+                Math.pow(rgb1.g - rgb2.g, 2) +
+                Math.pow(rgb1.b - rgb2.b, 2)
+            );
+        }
+
+        function findClosestPaletteColor(hexColor, paletteColors, paletteColorsRgb) {
+            const sampleRgb = hexToRgb(hexColor);
+            if (!sampleRgb) return '#FFFFFF'; // Default
+
+            let minDistance = Infinity;
+            let closestColor = '#FFFFFF';
+
+            for (let i = 0; i < paletteColorsRgb.length; i++) {
+                if (!paletteColorsRgb[i]) continue; // Skip if hex was invalid
+                const distance = colorDistance(sampleRgb, paletteColorsRgb[i]);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestColor = paletteColors[i];
+                }
+            }
+            return closestColor;
+        }
+        // --- End of New Helper Functions ---
+
+        // --- Primary Color Scheme Functions ---
+        function initializePrimaryPalette() {
+            primaryPaletteContainer.innerHTML = '';
+            primaryColors.forEach(color => {
+                const swatch = document.createElement('div');
+                swatch.classList.add('palette-swatch');
+                swatch.style.backgroundColor = color.hex;
+                swatch.title = `Click to select ${color.name} (${color.hex})`;
+                swatch.addEventListener('click', () => {
+                    setSelectedColor(color.hex);
+                });
+                primaryPaletteContainer.appendChild(swatch);
+            });
+        }
+
+        // --- Bead Count Calculation Functions ---
+        function calculateBeadCount() {
+            const cells = gridContainer.querySelectorAll('.grid-cell');
+            const colorCount = {};
+            let totalNonWhiteCells = 0;
+
+            cells.forEach(cell => {
+                const cellColor = cell.style.backgroundColor.toUpperCase();
+                // Normalize color format for comparison
+                let normalizedColor = cellColor;
+                if (normalizedColor.startsWith('RGB')) {
+                    const rgbMatch = normalizedColor.match(/RGB\((\d+),\s*(\d+),\s*(\d+)\)/);
+                    if (rgbMatch) {
+                        const r = parseInt(rgbMatch[1]);
+                        const g = parseInt(rgbMatch[2]);
+                        const b = parseInt(rgbMatch[3]);
+                        normalizedColor = rgbToHex(r, g, b);
+                    }
+                }
+
+                // Skip white/empty cells
+                if (normalizedColor !== '#FFFFFF' && normalizedColor !== 'WHITE') {
+                    totalNonWhiteCells++;
+                    colorCount[normalizedColor] = (colorCount[normalizedColor] || 0) + 1;
+                }
+            });
+
+            // Update displays
+            totalBeadsCount.textContent = totalNonWhiteCells;
+            colorsUsedCount.textContent = Object.keys(colorCount).length;
+            
+            // Update color breakdown
+            updateColorBreakdown(colorCount);
+        }
+
+        function updateColorBreakdown(colorCount) {
+            colorBreakdown.innerHTML = '';
+            
+            const sortedColors = Object.entries(colorCount)
+                .sort(([,a], [,b]) => b - a); // Sort by count descending
+            
+            sortedColors.forEach(([color, count]) => {
+                const colorItem = document.createElement('div');
+                colorItem.classList.add('flex', 'items-center', 'gap-2', 'text-sm');
+                
+                const colorSwatch = document.createElement('div');
+                colorSwatch.style.width = '1rem';
+                colorSwatch.style.height = '1rem';
+                colorSwatch.style.borderRadius = '50%';
+                colorSwatch.style.backgroundColor = color;
+                colorSwatch.style.border = '1px solid #ccc';
+                
+                const colorName = getColorName(color);
+                colorItem.appendChild(colorSwatch);
+                
+                const colorText = document.createElement('span');
+                colorText.textContent = `${colorName}: ${count} beads`;
+                colorItem.appendChild(colorText);
+                
+                colorBreakdown.appendChild(colorItem);
+            });
+        }
+
+        function getColorName(hexColor) {
+            const primaryColor = primaryColors.find(c => c.hex.toUpperCase() === hexColor.toUpperCase());
+            if (primaryColor) {
+                return primaryColor.name;
+            }
+            
+            // Fallback for non-primary colors
+            const colorNames = {
+                '#000000': 'Black',
+                '#808080': 'Gray',
+                '#FF0000': 'Red',
+                '#00FF00': 'Green',
+                '#0000FF': 'Blue',
+                '#FFFF00': 'Yellow',
+                '#FF00FF': 'Magenta',
+                '#00FFFF': 'Cyan'
+            };
+            return colorNames[hexColor.toUpperCase()] || hexColor;
+        }
+
+        function setSelectedColor(hexColor) {
+            selectedColor = hexColor;
+            colorPreview.style.backgroundColor = hexColor;
+            colorValue.textContent = hexColor;
+        }
+
+        imageUploader.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    // Resize canvas to fit container while maintaining aspect ratio
+                    const containerWidth = imageCanvas.parentElement.clientWidth;
+                    const scaleFactor = containerWidth / img.naturalWidth;
+                    imageCanvas.width = containerWidth;
+                    imageCanvas.height = img.naturalHeight * scaleFactor;
+                    
+                    // Draw image scaled to fit new canvas size
+                    canvasCtx.drawImage(img, 0, 0, imageCanvas.width, imageCanvas.height);
+                    canvasPlaceholder.style.display = 'none';
+
+                    // Store image data for API call (using a separate canvas for original data)
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = img.naturalWidth;
+                    tempCanvas.height = img.naturalHeight;
+                    tempCanvas.getContext('2d').drawImage(img, 0, 0);
+                    
+                    const dataUrl = tempCanvas.toDataURL(file.type);
+                    const dataUrlParts = dataUrl.split(',');
+                    currentMimeType = dataUrlParts[0].match(/:(.*?);/)[1];
+                    currentImageBase64 = dataUrlParts[1];
+
+                    // Enable the Gemini/Auto-fill features
+                    suggestPaletteBtn.disabled = false;
+                    autoFillBtn.disabled = false;
+                    
+                    // Enable auto-size buttons
+                    autoWidthBtn.disabled = false;
+                    autoHeightBtn.disabled = false;
+                    autoBothBtn.disabled = false;
+                    
+                    paletteMessage.textContent = "Image loaded. Ready to suggest palette!";
+                    paletteContainer.innerHTML = "";
+                }
+                img.src = event.target.result;
+            }
+            reader.readAsDataURL(file);
+        });
+
+        // --- Auto-size Functions ---
+        function autoSetWidth() {
+            if (!imageCanvas.width || !imageCanvas.height) {
+                paletteMessage.textContent = "Please upload an image first.";
+                return;
+            }
+            
+            // Get current image dimensions
+            const imageAspectRatio = imageCanvas.width / imageCanvas.height;
+            const currentHeight = parseInt(gridHeightInput.value);
+            
+            // Enhanced calculation for better visual proportions
+            let calculatedWidth;
+            
+            // If image is wide (landscape), prioritize detail with larger grid
+            if (imageAspectRatio > 1.5) {
+                calculatedWidth = Math.round(currentHeight * imageAspectRatio * 1.2);
+            } else if (imageAspectRatio < 0.67) {
+                // If image is tall (portrait), balance with moderate width
+                calculatedWidth = Math.round(currentHeight * imageAspectRatio * 0.8);
+            } else {
+                // Square-ish image, use direct aspect ratio
+                calculatedWidth = Math.round(currentHeight * imageAspectRatio);
+            }
+            
+            // Ensure width is within optimal bounds and create visually pleasing grid
+            const optimalWidth = Math.max(10, Math.min(80, calculatedWidth));
+            gridWidthInput.value = optimalWidth;
+            
+            // Calculate cell size for better visual feedback
+            const cellSize = Math.round(600 / optimalWidth);
+            
+            paletteMessage.innerHTML = `✅ Auto-width: ${optimalWidth}px<br>🎨 Cell size: ${cellSize}px | Perfect for detail work!`;
+            
+            // Visual feedback with color change
+            gridWidthInput.style.borderColor = '#10b981';
+            gridWidthInput.style.backgroundColor = '#ecfdf5';
+            setTimeout(() => {
+                gridWidthInput.style.borderColor = '';
+                gridWidthInput.style.backgroundColor = '';
+            }, 2000);
+        }
+
+        function autoSetHeight() {
+            if (!imageCanvas.width || !imageCanvas.height) {
+                paletteMessage.textContent = "Please upload an image first.";
+                return;
+            }
+            
+            // Get current image dimensions
+            const imageAspectRatio = imageCanvas.width / imageCanvas.height;
+            const currentWidth = parseInt(gridWidthInput.value);
+            
+            // Enhanced calculation for better visual proportions
+            let calculatedHeight;
+            
+            // If image is tall (portrait), prioritize detail with larger grid
+            if (imageAspectRatio < 0.67) {
+                calculatedHeight = Math.round(currentWidth / imageAspectRatio * 1.2);
+            } else if (imageAspectRatio > 1.5) {
+                // If image is wide (landscape), balance with moderate height
+                calculatedHeight = Math.round(currentWidth / imageAspectRatio * 0.8);
+            } else {
+                // Square-ish image, use direct aspect ratio
+                calculatedHeight = Math.round(currentWidth / imageAspectRatio);
+            }
+            
+            // Ensure height is within optimal bounds and create visually pleasing grid
+            const optimalHeight = Math.max(10, Math.min(80, calculatedHeight));
+            gridHeightInput.value = optimalHeight;
+            
+            // Calculate cell size for better visual feedback
+            const cellSize = Math.round(600 / optimalHeight);
+            
+            paletteMessage.innerHTML = `✅ Auto-height: ${optimalHeight}px<br>🎨 Cell size: ${cellSize}px | Perfect for detail work!`;
+            
+            // Visual feedback with color change
+            gridHeightInput.style.borderColor = '#10b981';
+            gridHeightInput.style.backgroundColor = '#ecfdf5';
+            setTimeout(() => {
+                gridHeightInput.style.borderColor = '';
+                gridHeightInput.style.backgroundColor = '';
+            }, 2000);
+        }
+
+        function autoSizeBoth() {
+            if (!imageCanvas.width || !imageCanvas.height) {
+                paletteMessage.textContent = "Please upload an image first.";
+                return;
+            }
+            
+            const imageAspectRatio = imageCanvas.width / imageCanvas.height;
+            const targetTotalCells = 400; // Target for good detail level
+            
+            // Calculate optimal dimensions based on aspect ratio and target cell count
+            let width, height;
+            
+            if (imageAspectRatio >= 1) {
+                // Landscape or square
+                width = Math.round(Math.sqrt(targetTotalCells * imageAspectRatio));
+                height = Math.round(targetTotalCells / width);
+            } else {
+                // Portrait
+                height = Math.round(Math.sqrt(targetTotalCells / imageAspectRatio));
+                width = Math.round(targetTotalCells / height);
+            }
+            
+            // Ensure within bounds
+            width = Math.max(10, Math.min(80, width));
+            height = Math.max(10, Math.min(80, height));
+            
+            gridWidthInput.value = width;
+            gridHeightInput.value = height;
+            
+            const totalCells = width * height;
+            const cellSize = Math.round(600 / Math.max(width, height));
+            
+            paletteMessage.innerHTML = `🎯 Perfect Grid: ${width}×${height}<br>📊 ${totalCells} cells | Cell size: ${cellSize}px<br>✨ Optimized for image detail!`;
+            
+            // Enhanced visual feedback
+            [gridWidthInput, gridHeightInput].forEach(input => {
+                input.style.borderColor = '#10b981';
+                input.style.backgroundColor = '#ecfdf5';
+                setTimeout(() => {
+                    input.style.borderColor = '';
+                    input.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+
+        function pickColor(e) {
+            e.preventDefault();
+            const rect = imageCanvas.getBoundingClientRect();
+            
+            let clientX, clientY;
+            if (e.touches) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            const scaleX = imageCanvas.width / rect.width;
+            const scaleY = imageCanvas.height / rect.height;
+
+            const x = (clientX - rect.left) * scaleX;
+            const y = (clientY - rect.top) * scaleY;
+
+            try {
+                const pixel = canvasCtx.getImageData(x, y, 1, 1).data;
+                const hexColor = rgbToHex(pixel[0], pixel[1], pixel[2]);
+                setSelectedColor(hexColor);
+            } catch (err) {
+                console.error("Error picking color:", err);
+            }
+        }
+
+        imageCanvas.addEventListener('click', pickColor);
+        imageCanvas.addEventListener('touchmove', pickColor);
+        imageCanvas.addEventListener('touchstart', pickColor);
+
+        // --- Gemini API Functions ---
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    if (response.status === 429 && retries > 0) {
+                        await new Promise(res => setTimeout(res, delay));
+                        return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            } catch (error) {
+                if (retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return fetchWithBackoff(url, options, retries - 1, delay * 2);
+                }
+                throw error;
+            }
+        }
+
+        suggestPaletteBtn.addEventListener('click', async () => {
+            if (!currentImageBase64 || !currentMimeType) {
+                paletteMessage.textContent = "Please upload an image first.";
+                return;
+            }
+
+            paletteLoader.style.display = 'block';
+            paletteBtnText.textContent = "Analyzing...";
+            suggestPaletteBtn.disabled = true;
+            paletteMessage.textContent = "Gemini is thinking...";
+            paletteContainer.innerHTML = "";
+
+            const prompt = "Analyze this image for an embroidery design. Generate a 7-color palette based on the image's colors. IMPORTANT: The palette MUST only contain shades of red, blue, green, orange, white, yellow, or purple. Map the image's dominant colors to the closest shade from this allowed set. Provide them as an array of hex codes.";
+            
+            const schema = {
+              type: "OBJECT",
+              properties: {
+                "palette": {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: { "hex": { "type": "STRING" } },
+                    required: ["hex"]
+                  },
+                  maxItems: 7,
+                  minItems: 7
+                }
+              },
+              required: ["palette"]
+            };
+
+            const payload = {
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: currentMimeType, data: currentImageBase64 } }
+                ]
+              }],
+              generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: schema
+              }
+            };
+
+            try {
+                const result = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!jsonText) throw new Error("Invalid response from API.");
+
+                const parsedJson = JSON.parse(jsonText);
+                const hexColors = parsedJson.palette.map(item => item.hex);
+                displayPalette(hexColors);
+                paletteMessage.textContent = "Here's your suggested palette!";
+
+            } catch (error) {
+                console.error("Error fetching palette:", error);
+                paletteMessage.textContent = "Sorry, couldn't get palette. Please try again.";
+            } finally {
+                paletteLoader.style.display = 'none';
+                paletteBtnText.textContent = "✨ Suggest Palette";
+                suggestPaletteBtn.disabled = false;
+            }
+        });
+
+        function displayPalette(colors) {
+            paletteContainer.innerHTML = '';
+            colors.forEach(hexColor => {
+                const swatch = document.createElement('div');
+                swatch.classList.add('palette-swatch');
+                swatch.style.backgroundColor = hexColor;
+                swatch.title = `Click to select ${hexColor}`;
+                swatch.addEventListener('click', () => {
+                    setSelectedColor(hexColor);
+                });
+                paletteContainer.appendChild(swatch);
+            });
+        }
+
+        // --- Auto-Fill Grid Function ---
+        autoFillBtn.addEventListener('click', () => {
+            if (!imageCanvas.width || !imageCanvas.height) {
+                 paletteMessage.textContent = "Please upload an image first.";
+                 return;
+            }
+
+            // --- New logic: Get palette colors ---
+            const paletteSwatches = paletteContainer.querySelectorAll('.palette-swatch');
+            if (paletteSwatches.length === 0) {
+                paletteMessage.textContent = "Please 'Suggest Palette' first to use Auto-Fill.";
+                return;
+            }
+
+            const paletteColors = Array.from(paletteSwatches).map(swatch => {
+                // Convert rgb(r, g, b) string from style to hex
+                const rgbString = swatch.style.backgroundColor;
+                if (rgbString.startsWith('#')) return rgbString;
+                if (rgbString.startsWith('rgb')) {
+                    const rgb = rgbString.match(/\d+/g).map(Number);
+                    return rgbToHex(rgb[0], rgb[1], rgb[2]);
+                }
+                return '#FFFFFF'; // Fallback
+            });
+            const paletteColorsRgb = paletteColors.map(hexToRgb);
+            // --- End of new logic ---
+
+            autoFillLoader.style.display = 'block';
+            autoFillBtnText.textContent = "Filling Grid...";
+            autoFillBtn.disabled = true;
+
+            // Use setTimeout to allow UI to update before heavy processing
+            setTimeout(() => {
+                try {
+                    const gridWidth = parseInt(gridWidthInput.value);
+                    const gridHeight = parseInt(gridHeightInput.value);
+                    const cells = gridContainer.querySelectorAll('.grid-cell');
+                    
+                    if (cells.length !== gridWidth * gridHeight) {
+                        createGrid(); // Ensure grid is created if not already
+                    }
+
+                    const cellsToUpdate = gridContainer.querySelectorAll('.grid-cell');
+                    
+                    const imgWidth = imageCanvas.width;
+                    const imgHeight = imageCanvas.height;
+
+                    for (let i = 0; i < gridHeight; i++) {
+                        for (let j = 0; j < gridWidth; j++) {
+                            // Find center of the grid cell's corresponding image region
+                            const imgX = Math.floor(((j + 0.5) / gridWidth) * imgWidth);
+                            const imgY = Math.floor(((i + 0.5) / gridHeight) * imgHeight);
+                            
+                            // Get pixel data from that spot
+                            const pixel = canvasCtx.getImageData(imgX, imgY, 1, 1).data;
+                            const originalHexColor = rgbToHex(pixel[0], pixel[1], pixel[2]);
+                            
+                            // --- New Logic: Find closest palette color ---
+                            const closestPaletteColor = findClosestPaletteColor(originalHexColor, paletteColors, paletteColorsRgb);
+                            // --- End of new logic ---
+                            
+                            const cellIndex = i * gridWidth + j;
+                            if (cellsToUpdate[cellIndex]) {
+                                // Use the closest palette color instead of the original
+                                cellsToUpdate[cellIndex].style.backgroundColor = closestPaletteColor;
+                            }
+                        }
+                    }
+                    calculateBeadCount(); // Update bead count after auto-fill
+                } catch (err) {
+                    console.error("Error auto-filling grid:", err);
+                    paletteMessage.textContent = "Error auto-filling grid.";
+                } finally {
+                    autoFillLoader.style.display = 'none';
+                    autoFillBtnText.textContent = "🎨 Auto-Fill from Image";
+                    autoFillBtn.disabled = false;
+                }
+            }, 50); // 50ms timeout
+        });
+
+        // --- Grid Functions ---
+        function createGrid() {
+            const width = gridWidthInput.value;
+            const height = gridHeightInput.value;
+
+            gridContainer.innerHTML = '';
+            gridContainer.style.gridTemplateColumns = `repeat(${width}, 1fr)`;
+
+            for (let i = 0; i < width * height; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('grid-cell');
+                
+                cell.addEventListener('mousedown', (e) => {
+                    isMouseDown = true;
+                    e.target.style.backgroundColor = selectedColor;
+                    calculateBeadCount(); // Update bead count
+                });
+                cell.addEventListener('mouseover', (e) => {
+                    if (isMouseDown) {
+                        e.target.style.backgroundColor = selectedColor;
+                        calculateBeadCount(); // Update bead count
+                    }
+                });
+
+                cell.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    isTouching = true;
+                    e.target.style.backgroundColor = selectedColor;
+                    calculateBeadCount(); // Update bead count
+                }, { passive: false });
+                
+                cell.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    if (!isTouching) return;
+                    
+                    const touch = e.touches[0];
+                    const element = document.elementFromPoint(touch.clientX, touch.clientY);
+                    
+                    if (element && element.classList.contains('grid-cell')) {
+                        element.style.backgroundColor = selectedColor;
+                        calculateBeadCount(); // Update bead count
+                    }
+                }, { passive: false });
+
+                gridContainer.appendChild(cell);
+            }
+        }
+        
+        document.body.addEventListener('mouseup', () => { isMouseDown = false; });
+        document.body.addEventListener('mouseleave', () => { isMouseDown = false; });
+        document.body.addEventListener('touchend', () => { isTouching = false; });
+        document.body.addEventListener('touchcancel', () => { isTouching = false; });
+
+        createGridBtn.addEventListener('click', createGrid);
+
+        clearGridBtn.addEventListener('click', () => {
+            const cells = gridContainer.querySelectorAll('.grid-cell');
+            cells.forEach(cell => {
+                cell.style.backgroundColor = '#ffffff';
+            });
+            calculateBeadCount(); // Update bead count after clear
+        });
+
+        // --- Enhanced PDF Export Function ---
+        exportPdfBtn.addEventListener('click', () => {
+            const gridEl = document.getElementById('grid-container');
+            if (!gridEl) return;
+
+            paletteMessage.textContent = "Generating enhanced PDF...";
+            
+            // Capture the grid with enhanced quality
+            html2canvas(gridEl, {
+                scale: 3, // Higher scale for better quality
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                width: gridEl.scrollWidth,
+                height: gridEl.scrollHeight
+            }).then(gridCanvas => {
+                const gridImgData = gridCanvas.toDataURL('image/png');
+                
+                // Capture reference image if available
+                let referenceImgData = null;
+                if (imageCanvas.width > 0 && imageCanvas.height > 0) {
+                    const refCanvas = document.createElement('canvas');
+                    const refCtx = refCanvas.getContext('2d');
+                    refCanvas.width = imageCanvas.width;
+                    refCanvas.height = imageCanvas.height;
+                    refCtx.drawImage(imageCanvas, 0, 0);
+                    referenceImgData = refCanvas.toDataURL('image/png');
+                }
+                
+                // Create PDF with enhanced layout
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const margin = 15;
+                let yPosition = margin;
+                
+                // Title
+                pdf.setFontSize(20);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('Machi Toran Design', margin, yPosition);
+                yPosition += 10;
+                
+                // Date and time
+                pdf.setFontSize(10);
+                pdf.setFont('helvetica', 'normal');
+                const currentDate = new Date().toLocaleString();
+                pdf.text(`Generated: ${currentDate}`, margin, yPosition);
+                yPosition += 10;
+                
+                // Grid dimensions
+                const gridWidth = parseInt(gridWidthInput.value);
+                const gridHeight = parseInt(gridHeightInput.value);
+                const totalBeads = parseInt(totalBeadsCount.textContent);
+                const colorsUsed = parseInt(colorsUsedCount.textContent);
+                
+                pdf.text(`Grid: ${gridWidth} × ${gridHeight} cells`, margin, yPosition);
+                pdf.text(`Total Beads: ${totalBeads}`, margin + 50, yPosition);
+                pdf.text(`Colors: ${colorsUsed}`, margin + 100, yPosition);
+                yPosition += 15;
+                
+                // Add reference image if available
+                if (referenceImgData) {
+                    pdf.setFontSize(12);
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.text('Reference Image:', margin, yPosition);
+                    yPosition += 5;
+                    
+                    const refImgWidth = 60;
+                    const refImgHeight = 60;
+                    pdf.addImage(referenceImgData, 'PNG', margin, yPosition, refImgWidth, refImgHeight);
+                    yPosition += refImgHeight + 10;
+                }
+                
+                // Add grid design
+                pdf.setFontSize(12);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('Grid Design:', margin, yPosition);
+                yPosition += 5;
+                
+                const gridWidthMm = 80;
+                const gridHeightMm = 80;
+                pdf.addImage(gridImgData, 'PNG', margin, yPosition, gridWidthMm, gridHeightMm);
+                yPosition += gridHeightMm + 10;
+                
+                // Add color breakdown if available
+                const colorBreakdownItems = colorBreakdown.querySelectorAll('.flex');
+                if (colorBreakdownItems.length > 0) {
+                    pdf.setFontSize(12);
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.text('Color Breakdown:', margin, yPosition);
+                    yPosition += 8;
+                    
+                    pdf.setFontSize(10);
+                    pdf.setFont('helvetica', 'normal');
+                    colorBreakdownItems.forEach((item, index) => {
+                        const colorText = item.textContent;
+                        pdf.text(`${index + 1}. ${colorText}`, margin, yPosition);
+                        yPosition += 5;
+                        
+                        // Check if we need a new page
+                        if (yPosition > pageHeight - 30) {
+                            pdf.addPage();
+                            yPosition = margin;
+                        }
+                    });
+                    yPosition += 5;
+                }
+                
+                // Add AI warning disclaimer
+                pdf.addPage();
+                yPosition = margin;
+                
+                pdf.setFontSize(16);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('⚠️ IMPORTANT DISCLAIMER', margin, yPosition);
+                yPosition += 15;
+                
+                pdf.setFontSize(12);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('AI Accuracy Warning:', margin, yPosition);
+                yPosition += 8;
+                
+                pdf.setFontSize(10);
+                pdf.setFont('helvetica', 'normal');
+                const warningText = [
+                    "This design contains AI-generated elements that may contain inaccuracies.",
+                    "AI can make mistakes - colors and patterns are suggestions only.",
+                    "Please verify all colors and counts before beginning embroidery.",
+                    "Manual adjustment of colors and bead counts may be necessary.",
+                    "The final design should be reviewed and approved by a human expert.",
+                    "",
+                    "For best results:",
+                    "• Cross-check color codes with actual embroidery thread colors",
+                    "• Verify bead counts manually for accuracy",
+                    "• Consider fabric type and thread thickness variations",
+                    "• Test on a small sample before full embroidery",
+                    "",
+                    "Generated by Machi Toran Design Tool",
+                    "This tool is for design assistance only - final responsibility lies with the user."
+                ];
+                
+                warningText.forEach(line => {
+                    if (yPosition > pageHeight - 20) {
+                        pdf.addPage();
+                        yPosition = margin;
+                    }
+                    pdf.text(line, margin, yPosition);
+                    yPosition += 6;
+                });
+                
+                // Add footer
+                pdf.setFontSize(8);
+                pdf.text('Generated with Machi Toran Design Tool - Use at your own discretion', margin, pageHeight - 10);
+                
+                // Save the PDF
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+                pdf.save(`machi-toran-design-${timestamp}.pdf`);
+                
+                paletteMessage.textContent = "✅ Enhanced PDF generated successfully!";
+                
+            }).catch(err => {
+                console.error("Error generating PDF:", err);
+                paletteMessage.textContent = "❌ Could not generate PDF. Please try again.";
+            });
+        });
+
+        // Initial grid creation on load
+        createGrid();
+        
+        // Initialize primary color palette
+        initializePrimaryPalette();
+        
+        // Add auto-size event listeners
+        autoWidthBtn.addEventListener('click', autoSetWidth);
+        autoHeightBtn.addEventListener('click', autoSetHeight);
+        autoBothBtn.addEventListener('click', autoSizeBoth);
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
